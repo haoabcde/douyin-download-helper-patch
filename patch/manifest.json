@@ -34,12 +34,12 @@
     "https://*.douyinvod.com/*"
   ],
   "icons": {
-    "128": "icon.png",
-    "16": "icon.png",
-    "48": "icon.png"
+    "128": "assets/icons/download-128.png",
+    "16": "assets/icons/download-16.png",
+    "48": "assets/icons/download-48.png"
   },
   "manifest_version": 3,
-  "name": "抖音视频下载助手（可拖动修正版）",
+  "name": "网页视频下载补丁（抖音）",
   "permissions": [
     "downloads",
     "webRequest",

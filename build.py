@@ -15,10 +15,7 @@ SOURCE_HASHES = {
     'content.css': 'ce4f250117f5729e182078a9cb8f6a02a76dd9bc80cda22394b7becae6bd6a1c',
     'manifest.json': 'f35917ddb93cbbc1cce851680e1c3740982c184f050e098b20e6d6e1373ce098',
 }
-REUSED_ASSETS = (
-    'assets/imgs/download.svg', 'icon.png',
-    'background.js.LICENSE.txt', 'content.js.LICENSE.txt', 'fetcher.js.LICENSE.txt',
-)
+SOURCE_NOTICES = ('background.js.LICENSE.txt', 'content.js.LICENSE.txt')
 PATCH_FILES = ('download-flow.js', 'download-worker.js', 'fetcher.js', 'floating-button.js', 'manifest.json')
 
 
@@ -50,10 +47,9 @@ def build(source, output):
     with tempfile.TemporaryDirectory(prefix='.douyin-build-', dir=output.parent) as staging:
         target = Path(staging) / 'extension'
         target.mkdir()
-        for name in REUSED_ASSETS:
-            destination = target / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source / name, destination)
+        shutil.copytree(PATCH / 'assets', target / 'assets')
+        for name in SOURCE_NOTICES:
+            shutil.copyfile(source / name, target / name)
         for name in PATCH_FILES:
             shutil.copyfile(PATCH / name, target / name)
         for name, data in (('content.js', content), ('background.js', worker), ('content.css', css)):

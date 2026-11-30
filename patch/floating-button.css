@@ -1,0 +1,47 @@
+#douyin-addon-floating-download {
+    all: initial;
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 2147483646;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 14px;
+    background: rgba(32, 34, 44, .92);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, .25);
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+#douyin-addon-floating-download[hidden] {
+    display: none;
+}
+
+#douyin-addon-floating-download img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    filter: brightness(0) invert(1);
+}
+
+#douyin-addon-floating-download:hover {
+    background: #444752;
+    border-color: rgba(255, 255, 255, .65);
+}
+
+#douyin-addon-floating-download:focus-visible {
+    outline: 3px solid #fe2c55;
+    outline-offset: 3px;
+}
+
+#douyin-addon-floating-download.is-dragging {
+    cursor: grabbing;
+    border-color: #fe2c55;
+}
